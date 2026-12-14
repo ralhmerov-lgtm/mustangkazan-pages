@@ -1,0 +1,299 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script>/*api-base*/(function(B){var f=window.fetch;if(!f)return;window.fetch=function(u,o){if(typeof u==="string"){try{var a=new URL(u,location.href);if(a.origin===location.origin&&a.pathname.indexOf("/api/")===0)u=B+a.pathname+a.search}catch(e){}}return f.call(this,u,o)}})("https://mustangkazan.auraint-site.workers.dev");</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Подготовка машины к зиме: чек-лист для кузова, стёкол и салона</title><meta name="description" content="Подготовка машины к зиме по шагам: что проверить в технике, как защитить кузов от реагентов, подготовить стёкла и салон и каких ошибок избегать в мороз."><link rel="canonical" href="https://mustangkazan.ru/stati/podgotovka-mashiny-k-zime.html"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Мустанг — автостудия в Казани"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://mustangkazan.ru/stati/podgotovka-mashiny-k-zime.html"><meta property="og:title" content="Подготовка машины к зиме: чек-лист для кузова, стёкол и салона"><meta property="og:description" content="Подготовка машины к зиме по шагам: что проверить в технике, как защитить кузов от реагентов, подготовить стёкла и салон и каких ошибок избегать в мороз."><meta property="og:image" content="https://mustangkazan.ru/img/stati/covers/podgotovka-mashiny-k-zime.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Очистка бампера химией перед нанесением защитного покрытия"><meta name="twitter:card" content="summary_large_image">
+<script src="../metrika.js" async></script><link rel="icon" href="../favicon.png" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="preload" href="../fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{color-scheme:dark;--ground:#0B0B0C;--surface:#131315;--raise:#1B1B1E;--line:#2A2A2F;--ink:#F3F2EE;--text:#C9C8CE;--muted:#9C9BA2;--faint:#6A6A72;
+--yellow:#F5C21B;--yellow-ink:#141005;--yellow-soft:rgba(245,194,27,.12);--red:#FF6B5B;
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Inter","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--gutter:clamp(16px,4vw,56px);--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--yellow)}img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;line-height:1.2;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-y{background:var(--yellow);color:var(--yellow-ink)}.btn-y:hover{background:#ffd23d}
+.btn-ghost{background:rgba(255,255,255,.07);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.btn-ghost:hover{background:rgba(255,255,255,.13)}
+
+/* шапка — как на главной */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand img{height:46px;width:auto;display:block}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600}
+.nav a{text-decoration:none;color:rgba(243,242,238,.82)}.nav a:hover,.nav a[aria-current]{color:var(--yellow)}
+.top .phone{font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.top .btn{padding:11px 18px;font-size:14px}
+@media (max-width:1000px){.nav{display:none}.top .phone{margin-left:auto}}
+@media (max-width:560px){.top .phone{display:none}.top .btn{margin-left:auto}.brand img{height:40px}}
+
+.crumbs{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;font-size:13.5px;color:var(--muted)}
+.crumbs li+li::before{content:"›";margin-right:6px;color:var(--faint)}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--yellow)}
+
+/* статья: шапка */
+.a-hero{padding:30px 0 40px;background:radial-gradient(900px 380px at 85% -20%,rgba(245,194,27,.10),transparent 65%)}
+.a-head{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.a-head h1{font-size:clamp(30px,3.9vw,50px);margin:14px 0 18px}
+.a-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px;margin:0}
+.a-meta span+span::before{content:"·";margin-right:18px;color:var(--faint)}
+.a-cover{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:var(--r);display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 0 0 1px var(--line)}
+
+.a-grid{display:grid;grid-template-columns:minmax(0,760px) 300px;gap:56px;justify-content:center;padding-top:40px}
+.prose{min-width:0}
+.prose p{margin:0 0 18px}
+.prose h2{font-size:clamp(24px,2.6vw,32px);margin:56px 0 18px;scroll-margin-top:90px}
+.prose h3{font-size:19px;font-weight:700;line-height:1.35;margin:30px 0 10px}
+.prose ul,.prose ol{padding-left:22px;margin:0 0 20px}.prose li{margin:7px 0}.prose li::marker{color:var(--yellow)}
+.prose strong{color:var(--ink);font-weight:650}
+.prose a{text-decoration-color:rgba(245,194,27,.4);text-underline-offset:3px}
+
+.tldr{position:relative;margin:0 0 30px;padding:24px 26px 22px;background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line)}
+.tldr::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--yellow)}
+.tldr .eyebrow{margin-bottom:8px}.tldr p{margin:0;font-size:19px;line-height:1.6;color:var(--ink)}
+
+.toc{margin:0 0 36px;padding:20px 24px;border:1px solid var(--line);border-radius:18px}
+.toc b{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t;margin:0;border-top:1px solid var(--line)}.toc li:first-child{border-top:0}
+.toc a{display:flex;gap:14px;padding:9px 0;color:var(--text);text-decoration:none;font-size:15.5px}
+.toc a::before{content:counter(t,decimal-leading-zero);color:var(--yellow);font-weight:700;font-variant-numeric:tabular-nums}
+.toc a:hover{color:var(--ink)}
+
+.callout{margin:28px 0;padding:18px 22px;background:var(--yellow-soft);border-radius:16px;border-left:3px solid var(--yellow);color:var(--ink)}
+.callout p{margin:4px 0}.callout strong{color:var(--yellow)}
+.callout.red{background:rgba(255,107,91,.09);border-left-color:var(--red)}.callout.red strong{color:var(--red)}
+.prose ul.check{list-style:none;padding:0}
+.prose ul.check li{position:relative;padding:12px 16px 12px 52px;margin:8px 0;background:var(--surface);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.prose ul.check li::before{content:"✓";position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);font-size:13px;font-weight:800;display:grid;place-items:center}
+
+.tw{margin:26px 0;overflow-x:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.prose table{width:100%;border-collapse:collapse;font-size:15.5px}
+.prose th,.prose td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.prose th{background:var(--raise);color:var(--ink);font-weight:650;font-size:14px}
+.prose tr:last-child td{border-bottom:0}.prose td:first-child{color:var(--ink);font-weight:600}
+@media (max-width:600px){
+ .tw{box-shadow:none;overflow:visible}.prose table,.prose tbody,.prose tr,.prose td{display:block;width:100%}.prose thead{display:none}
+ .prose tr{background:var(--surface);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:6px 0;margin:0 0 10px}
+ .prose td{border:0;padding:7px 16px}.prose td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+ .prose td:first-child{font-size:17px;padding-top:10px}.prose td:first-child::before{display:none}}
+
+.prose figure{margin:30px 0}.prose figure img{display:block;width:100%;border-radius:18px}
+.prose figure.v img{max-width:420px}
+.prose figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+
+.svc{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;margin:36px 0;padding:24px 26px;border-radius:var(--r);background:linear-gradient(135deg,rgba(245,194,27,.16),rgba(245,194,27,.03) 55%),var(--surface);box-shadow:inset 0 0 0 1px rgba(245,194,27,.28)}
+.svc-name{display:block;font-family:var(--display);font-weight:700;color:var(--ink);font-size:21px;line-height:1.2;margin:8px 0 4px}
+.svc-price{color:var(--yellow);font-weight:800;font-size:20px}.svc p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.svc-btns{display:flex;flex-direction:column;gap:10px}
+@media (max-width:640px){.svc{grid-template-columns:1fr}.svc-btns{flex-direction:row;flex-wrap:wrap}}
+
+.faq{margin-top:56px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 44px 18px 0;position:relative;font-weight:650;font-size:17px;line-height:1.4;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:300;color:var(--yellow)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px}
+.sources{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.sources b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.sources ul{margin:0;padding-left:18px}.sources a{color:var(--text)}
+
+.a-side{position:relative}
+.side-card{position:sticky;top:92px;background:var(--surface);border-radius:var(--r);padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.side-t{font-family:var(--display);font-weight:700;color:var(--ink);font-size:19px;line-height:1.25;margin:10px 0 14px}
+.side-facts{list-style:none;padding:0;margin:0 0 18px;font-size:14px;color:var(--muted)}
+.side-facts li{padding:8px 0;border-bottom:1px solid var(--line)}.side-facts b{color:var(--ink);margin-right:4px}
+.side-card .btn{width:100%}.side-links{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;font-weight:600}
+.side-links a{text-decoration:none}
+
+.a-cta{margin-top:80px;display:grid;grid-template-columns:1.15fr .85fr;border-radius:28px;overflow:hidden;background:radial-gradient(700px 300px at 0% 0%,rgba(245,194,27,.16),transparent 70%),var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.a-cta-text{padding:48px}
+.a-cta h2{font-size:clamp(26px,3vw,38px);margin:12px 0 14px}
+.a-cta p{margin:0 0 24px;max-width:540px}
+.cta-facts{list-style:none;padding:18px 0 0;margin:0 0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid var(--line)}
+.cta-facts b{display:block;font-family:var(--display);font-size:22px;color:var(--yellow);line-height:1.1;margin-bottom:4px}
+.cta-facts span{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cta-tel{color:var(--ink);font-weight:700;text-decoration:none;margin-left:6px}
+.a-cta-img{width:100%;height:100%;object-fit:cover;min-height:320px;display:block}
+
+.read-also{margin-top:80px}.read-also h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(245,194,27,.5)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card-b{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+.card-b .eyebrow{font-size:11px}
+.card-t{color:var(--ink);font-weight:700;font-size:18px;line-height:1.3}
+.card-d{font-size:14.5px;line-height:1.5;color:var(--muted)}
+.card-m{margin-top:auto;padding-top:6px;font-size:13px;color:var(--faint)}
+
+.m-bar{display:none}
+footer{margin-top:90px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px;padding:30px 0 40px}
+footer .line{display:flex;align-items:center;gap:16px;margin-bottom:12px;color:var(--muted)}footer .line img{height:40px;width:auto}
+footer a{color:var(--muted)}footer p{margin:0 0 10px}
+.seo-links{line-height:1.9}
+
+@media (max-width:1080px){.a-grid{grid-template-columns:minmax(0,760px)}.a-side{display:none}}
+@media (max-width:860px){.a-head{grid-template-columns:1fr;gap:26px}.a-cta{grid-template-columns:1fr}.a-cta-img{min-height:220px;max-height:300px}
+ .cards{grid-template-columns:1fr 1fr}.cta-facts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){body{font-size:16px}.cards{grid-template-columns:1fr}.tldr p{font-size:17.5px}.a-cta-text{padding:30px 22px}
+ .m-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .m-bar .btn{flex:1;padding:13px 10px;font-size:14px}.m-bar .btn-ghost{flex:0 0 auto}footer{padding-bottom:100px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Подготовка машины к зиме: чек-лист для кузова, стёкол и салона", "description": "Подготовка машины к зиме по шагам: что проверить в технике, как защитить кузов от реагентов, подготовить стёкла и салон и каких ошибок избегать в мороз.", "image": ["https://mustangkazan.ru/img/stati/covers/podgotovka-mashiny-k-zime.jpg", "https://mustangkazan.ru/img/stati/foto/moyka-bampera-himiya.webp"], "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "ru", "mainEntityOfPage": "https://mustangkazan.ru/stati/podgotovka-mashiny-k-zime.html", "wordCount": 1116, "author": {"@type": "Organization", "name": "Автостудия «Мустанг»", "url": "https://mustangkazan.ru/"}, "publisher": {"@type": "AutoRepair", "@id": "https://mustangkazan.ru/#org", "name": "Автостудия «Мустанг»", "url": "https://mustangkazan.ru/", "telephone": "+7 966 802-00-10", "logo": "https://mustangkazan.ru/logo.webp", "address": {"@type": "PostalAddress", "streetAddress": "ул. Аделя Кутуя, 110Д, корп. 4", "addressLocality": "Казань", "postalCode": "420087", "addressCountry": "RU"}}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../" aria-label="Автостудия Мустанг — на главную"><img src="../logo.webp" alt="Мустанг автостудия" width="520" height="384"></a><nav class="nav" aria-label="Разделы"><a href="../#services">Услуги</a><a href="../#prices">Цены</a><a href="../#tryon">3D-примерка</a><a href="./" aria-current=page>Статьи</a><a href="../#book">Контакты</a></nav><a class="phone" href="tel:+79668020010">+7 (966) 802-00-10</a><a class="btn btn-y" href="../#book" data-goal="blog_book_header">Записаться</a></div></header>
+<main>
+<section class="a-hero"><div class="wrap">
+<ol class="crumbs" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">Главная</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="./"><span itemprop="name">Статьи</span></a><meta itemprop="position" content="2"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Подготовка машины к зиме: чек-лист для кузова, стёкол и салона</span><meta itemprop="position" content="3"></li></ol>
+<div class="a-head"><div><span class="eyebrow">Уход · инструкция</span><h1>Подготовка машины к зиме: чек-лист для кузова, стёкол и салона</h1>
+<p class="a-meta"><span>Автостудия «Мустанг»</span><span>15 декабря 2026</span><span>6 мин чтения</span></p></div>
+<img class="a-cover" src="../img/stati/foto/moyka-bampera-himiya.webp" alt="Очистка бампера химией перед нанесением защитного покрытия" width="1200" height="801" fetchpriority="high"></div>
+</div></section>
+<div class="wrap a-grid"><article class="prose">
+<div class="tldr"><span class="eyebrow">Коротко</span><p>Подготовка машины к зиме — это две части. Техническая: зимние шины, аккумулятор, антифриз, незамерзайка, щётки и тормоза. И защитная, о которой часто забывают: кузов нужно отмыть, отполировать и закрыть керамикой или плёнкой до реагентов, стёкла обработать гидрофобом, уплотнители — силиконом, а в салон положить резиновые коврики. Начинать лучше при плюсовой температуре: керамике и плёнке нужен тёплый сухой бокс.</p></div>
+<nav class="toc" aria-label="Содержание"><b>Содержание</b><ol><li><a href="#chek-list-chto-sdelat-do-morozov">Чек-лист: что сделать до морозов</a></li><li><a href="#kuzov-zaschita-ot-reagentov-i-peska">Кузов: защита от реагентов и песка</a></li><li><a href="#stekla-schetki-i-fary">Стёкла, щётки и фары</a></li><li><a href="#tehnika-chto-proverit-v-servise">Техника: что проверить в сервисе</a></li><li><a href="#uplotniteli-zamki-i-ruchki">Уплотнители, замки и ручки</a></li><li><a href="#salon-chto-sdelat-do-zimy">Салон: что сделать до зимы</a></li><li><a href="#oshibki-kotorye-my-vidim-posle-zimy">Ошибки, которые мы видим после зимы</a></li><li><a href="#faq">Частые вопросы</a></li></ol></nav>
+<h2 id="chek-list-chto-sdelat-do-morozov">Чек-лист: что сделать до морозов</h2>
+<p>Ниже — короткий список. Техническую часть делают в сервисе и на шиномонтаже, защитную — в детейлинг-студии.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Зона</th>
+<th>Что сделать</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Зона">Шины</td>
+<td data-label="Что сделать">Поставить зимнюю резину, проверить давление</td>
+<td data-label="Зачем">Сцепление на снегу и льду</td>
+</tr>
+<tr>
+<td data-label="Зона">Аккумулятор</td>
+<td data-label="Что сделать">Проверить заряд и клеммы</td>
+<td data-label="Зачем">На морозе ёмкость падает, машина хуже заводится</td>
+</tr>
+<tr>
+<td data-label="Зона">Жидкости</td>
+<td data-label="Что сделать">Антифриз, незамерзайка в бачок омывателя</td>
+<td data-label="Зачем">Не замёрзнут система охлаждения и форсунки</td>
+</tr>
+<tr>
+<td data-label="Зона">Щётки</td>
+<td data-label="Что сделать">Заменить дворники на зимние</td>
+<td data-label="Зачем">Старые резинки оставляют полосы и примерзают</td>
+</tr>
+<tr>
+<td data-label="Зона">Кузов</td>
+<td data-label="Что сделать">Отмыть, отполировать, нанести керамику или клеить плёнку</td>
+<td data-label="Зачем">Реагенты и песок не съедят лак</td>
+</tr>
+<tr>
+<td data-label="Зона">Стёкла</td>
+<td data-label="Что сделать">Очистить и нанести антидождь</td>
+<td data-label="Зачем">Лёд и снег легче счищаются, меньше царапин</td>
+</tr>
+<tr>
+<td data-label="Зона">Уплотнители и замки</td>
+<td data-label="Что сделать">Силиконовая смазка, смазка для замков</td>
+<td data-label="Зачем">Двери не примерзают, личинка не замерзает</td>
+</tr>
+<tr>
+<td data-label="Зона">Салон</td>
+<td data-label="Что сделать">Резиновые коврики, химчистка при необходимости</td>
+<td data-label="Зачем">Соль и вода не уходят под ковёр</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="kuzov-zaschita-ot-reagentov-i-peska">Кузов: защита от реагентов и песка</h2>
+<p>Зимой лак страдает сильнее, чем в любой другой сезон. Реагенты с дороги оседают на кузове солевой коркой, песок и мелкий щебень работают как наждак, а частые мойки с жёсткой химией снимают всё, что было нанесено раньше.</p>
+<p>На осмотре весной мы видим одно и то же: мутный лак на капоте и порогах, рыжие точки на нижних кромках дверей, сколы на передней части. Почти всегда это машины, которые ушли в зиму «как есть».</p>
+<h3>Полировка перед зимой</h3>
+<p>Перед любым покрытием лак нужно привести в порядок. Полировка убирает паутинку от моек, мелкие риски и окисленный слой. Если её пропустить, защитный состав закрепит все дефекты, и под ним они будут видны ещё сильнее.</p>
+<h3>Керамика или плёнка</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Что защищаем</th>
+<th>Керамика</th>
+<th>Защитная плёнка (PPF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Что защищаем">Реагенты и соль</td>
+<td data-label="Керамика">Да, грязь не въедается, отмывается мягче</td>
+<td data-label="Защитная плёнка (PPF)">Да</td>
+</tr>
+<tr>
+<td data-label="Что защищаем">Песок и мелкие царапины при мойке</td>
+<td data-label="Керамика">Частично</td>
+<td data-label="Защитная плёнка (PPF)">Да</td>
+</tr>
+<tr>
+<td data-label="Что защищаем">Сколы от камней</td>
+<td data-label="Керамика">Нет</td>
+<td data-label="Защитная плёнка (PPF)">Да</td>
+</tr>
+<tr>
+<td data-label="Что защищаем">Блеск</td>
+<td data-label="Керамика">Глубокий, держится дольше полироли</td>
+<td data-label="Защитная плёнка (PPF)">Сохраняет заводской блеск</td>
+</tr>
+<tr>
+<td data-label="Что защищаем">Какие зоны</td>
+<td data-label="Керамика">Весь кузов</td>
+<td data-label="Защитная плёнка (PPF)">Обычно капот, бампер, фары, пороги — зоны ударов</td>
+</tr>
+</tbody>
+</table></div>
+<p>Частое решение перед зимой — плёнка на переднюю часть и пороги, керамика на остальной кузов. Подробнее о том, сколько держится покрытие и когда оно оправдано, — в статье <a href="keramika-na-mashinu-stoit-li.html">керамика на машину: стоит ли</a>. Про зоны плёнки — в разборе <a href="plenka-na-kapot-stoit-li.html">плёнка на капот</a>.</p>
+<div class="callout"><p><strong>Совет мастера.</strong> Керамику наносят при плюсовой температуре и дают ей время на отверждение. Если везти машину в студию в первые морозы, мы держим её в тёплом боксе дольше, поэтому делать защиту лучше заранее, до снега.</p></div>
+<figure><img src="../img/stati/foto/moyka-bampera-himiya.webp" alt="Мастер очищает бампер химией перед нанесением защитного покрытия" width="1200" height="801" loading="lazy"><figcaption>Мастер очищает бампер химией перед нанесением защитного покрытия</figcaption></figure>
+<aside class="svc" aria-label="Услуга по теме статьи"><div><span class="eyebrow">Услуга студии</span><span class="svc-name">Полировка кузова и керамика</span><span class="svc-price">от 5 000 ₽</span><p>Оплата по готовности, фотоотчёт этапов в мессенджер.</p></div><div class="svc-btns"><a class="btn btn-y" href="../uslugi/polirovka-keramika-kazan.html" data-goal="blog_service">Подробнее и цены</a><a class="btn btn-ghost" href="../#book" data-goal="blog_book_inline">Записаться</a></div></aside>
+<h2 id="stekla-schetki-i-fary">Стёкла, щётки и фары</h2>
+<p>Хорошая видимость зимой — это вопрос безопасности, а не комфорта.</p>
+<ul class="check"><li><strong>Антидождь на лобовое и боковые стёкла.</strong> Вода и мокрый снег скатываются, лёд легче снимается скребком, на стекле остаётся меньше царапин. Как нанести состав без разводов, мы разобрали в статье <a href="kak-nanosit-antidozhd.html">как наносить антидождь</a>.</li><li><strong>Зимние щётки.</strong> Резина не дубеет на морозе и не примерзает к стеклу так сильно, как летняя.</li><li><strong>Незамерзающая жидкость в бачке</strong> — с запасом по температуре для вашего региона.</li><li><strong>Фары.</strong> Мутные фары зимой светят заметно хуже, а темнеет рано. Если пластик пожелтел, перед зимой его полируют.</li><li><strong>Плёнка на лобовое.</strong> Защищает стекло от песка и мелких камней из-под колёс впереди идущих машин — зимой их особенно много.</li></ul>
+<div class="callout red"><p><strong>Осторожно.</strong> Не лейте горячую воду на замёрзшее стекло и не включайте обогрев на максимум сразу после запуска. Перепад температур — частая причина трещины от небольшого скола.</p></div>
+<h2 id="tehnika-chto-proverit-v-servise">Техника: что проверить в сервисе</h2>
+<p>Эту часть мы не делаем, но без неё защитная подготовка теряет смысл: машина должна уверенно заводиться и тормозить. Перед сезоном стоит пройти короткую проверку в сервисе и на шиномонтаже.</p>
+<ul class="check"><li><strong>Шины.</strong> Зимнюю резину ставят заранее, когда температура держится около +7 °C и ниже. Проверьте глубину протектора, целостность шипов и давление: на холоде оно падает.</li><li><strong>Аккумулятор.</strong> Если батарее несколько лет и летом она уже «задумывалась» при запуске, мороз её добьёт. Проверьте заряд и очистите клеммы от окисла.</li><li><strong>Масло и антифриз.</strong> Масло должно подходить для зимней эксплуатации, антифриз — держать мороз с запасом.</li><li><strong>Тормоза и подвеска.</strong> Изношенные колодки и разная эффективность по колёсам на льду опаснее, чем летом.</li><li><strong>Свет.</strong> Проверьте все лампы и регулировку фар: в декабре темнеет рано, а грязные фары дают меньше света.</li></ul>
+<p>Если машина ночует на улице, держите в багажнике щётку со скребком, провода для прикуривания и запасную незамерзайку.</p>
+<h2 id="uplotniteli-zamki-i-ruchki">Уплотнители, замки и ручки</h2>
+<p>Примёрзшая дверь — классика первого мороза. Если дёрнуть её с силой, можно порвать уплотнитель или сломать ручку.</p>
+<ol>
+<li>Протрите резиновые уплотнители дверей и багажника и обработайте их силиконовой смазкой.</li>
+<li>Смажьте личинки замков специальной смазкой. Не используйте масло: на морозе оно густеет.</li>
+<li>Проверьте дренажные отверстия в нижней части дверей — если они забиты, вода замерзает внутри.</li>
+</ol>
+<h2 id="salon-chto-sdelat-do-zimy">Салон: что сделать до зимы</h2>
+<p>Зимой в салон приносят снег, воду и реагенты на обуви. Вода уходит под ковры, соль оставляет белые разводы на ткани и коже, а влажный салон начинает пахнуть.</p>
+<ul class="check"><li><strong>Резиновые коврики с бортом.</strong> Держат воду и соль, не пропускают её под ковёр.</li><li><strong>Химчистка перед сезоном</strong>, если салон уже грязный. Зимой сушить ткань сложнее, поэтому разумнее начать сезон с чистым салоном.</li><li><strong>Пропитка для кожи.</strong> Сухая кожа на морозе трескается быстрее.</li><li><strong>Фильтр салона.</strong> Забитый фильтр — частая причина запотевающих стёкол.</li></ul>
+<p>Если в салоне уже появился запах сырости, об этом подробно в статье <a href="kak-ubrat-zapah-v-mashine.html">как убрать запах из салона</a>. А если пятна от реагентов не отмываются, поможет <a href="../uslugi/himchistka-salona-kazan.html">химчистка салона</a>.</p>
+<h2 id="oshibki-kotorye-my-vidim-posle-zimy">Ошибки, которые мы видим после зимы</h2>
+<ul class="check"><li><strong>Машину не мыли до весны.</strong> Реагенты месяцами стоят на кузове и разъедают лак и кромки.</li><li><strong>Чистили снег жёсткой щёткой по сухому кузову.</strong> На лаке остаются круговые царапины.</li><li><strong>Мыли машину на улице в мороз.</strong> Вода затекает в замки и уплотнители и замерзает.</li><li><strong>Оставили сколы без внимания.</strong> Под ними зимой быстро появляется коррозия.</li><li><strong>Отложили защиту кузова до весны.</strong> Весной приходится не защищать, а исправлять: полировать и подкрашивать.</li></ul>
+<p>Как правильно мыть машину в сезон реагентов, чтобы не испортить лак, мы расписали в статье <a href="kak-myt-mashinu-zimoy.html">как мыть машину зимой</a>.</p>
+<section class="faq" id="faq" itemscope itemtype="https://schema.org/FAQPage"><h2>Частые вопросы</h2><details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" open><summary itemprop="name">Когда начинать подготовку машины к зиме?</summary><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text"><p>Когда среднесуточная температура держится около +7 °C и ниже: в это время переобувают шины. Защиту кузова лучше сделать раньше, пока на дорогах нет реагентов и стоит плюсовая температура.</p></div></div></details><details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><summary itemprop="name">Можно ли нанести керамику зимой?</summary><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text"><p>Можно, если машину держат в тёплом сухом боксе: покрытию нужна плюсовая температура и время на отверждение. Наносить керамику на улице или в холодном гараже нельзя — состав не схватится.</p></div></div></details><details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><summary itemprop="name">Что лучше для зимы: керамика или плёнка?</summary><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text"><p>Плёнка защищает от сколов и песка, керамика — от реагентов и въевшейся грязи. Для зимы часто совмещают: плёнку клеят на капот, бампер и пороги, а керамику наносят на остальной кузов.</p></div></div></details><details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><summary itemprop="name">Нужно ли мыть машину зимой?</summary><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text"><p>Да. Реагенты не должны неделями стоять на лаке. Мойте машину в тёплой мойке и давайте ей высохнуть перед выездом на мороз.</p></div></div></details><details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"><summary itemprop="name">Что делать, если дверь примёрзла?</summary><div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text"><p>Не дёргать ручку. Надавите на дверь по периметру, чтобы сломать лёд, и откройте после прогрева салона. Чтобы это не повторялось, обработайте уплотнители силиконовой смазкой.</p></div></div></details></section>
+<section class="sources"><b>Источники</b><ul><li><a href="https://ru.wikipedia.org/wiki/Зимние_шины" target="_blank" rel="noopener nofollow">Зимние шины — Википедия</a> — чем зимние шины отличаются от летних</li><li><a href="https://ru.wikipedia.org/wiki/Коррозия_металлов" target="_blank" rel="noopener nofollow">Коррозия металлов — Википедия</a> — почему соль и влага ускоряют ржавление кузова</li></ul></section>
+</article>
+<aside class="a-side"><div class="side-card"><span class="eyebrow">Автостудия «Мустанг»</span>
+<p class="side-t">Сделаем в студии — с фотоотчётом каждого этапа</p><ul class="side-facts"><li><b>3000+</b> <span>автомобилей прошли через студию</span></li><li><b>5,0</b> <span>рейтинг на Авито</span></li><li><b>от 5 лет</b> <span>опыт мастеров</span></li><li><b>0 ₽</b> <span>предоплаты — оплата по готовности</span></li></ul>
+<a class="btn btn-y" href="../#book" data-goal="blog_book_side">Записаться</a>
+<div class="side-links"><a href="https://t.me/+79061350011" target="_blank" rel="noopener">Telegram</a><a href="tel:+79668020010">+7 (966) 802-00-10</a></div></div></aside></div>
+<div class="wrap"><section class="a-cta"><div class="a-cta-text"><span class="eyebrow">Детейлинг в Казани</span>
+<h2>Защитим кузов до реагентов</h2><p>Посмотрим лак под светом и подскажем, какая защита нужна вашей машине на зиму</p><ul class="cta-facts"><li><b>3000+</b> <span>автомобилей прошли через студию</span></li><li><b>5,0</b> <span>рейтинг на Авито</span></li><li><b>от 5 лет</b> <span>опыт мастеров</span></li><li><b>0 ₽</b> <span>предоплаты — оплата по готовности</span></li></ul>
+<div class="cta-row"><a class="btn btn-y" href="../#book" data-goal="blog_book">Записаться на осмотр</a>
+<a class="btn btn-ghost" href="https://t.me/+79061350011" target="_blank" rel="noopener">Написать в Telegram</a><a class="cta-tel" href="tel:+79668020010">+7 (966) 802-00-10</a></div></div>
+<img class="a-cta-img" src="../img/stati/foto/ceh-plenochnyy-stend.webp" alt="Цех студии и стенд с рулонами плёнки" width="1200" height="801" loading="lazy"></section>
+<section class="read-also"><h2>Читайте также</h2><div class="cards"><a class="card" href="kak-myt-mashinu-zimoy.html" data-rub="Уход" data-s="как мыть машину зимой и не испортить лак как мыть машину зимой: как часто, в какой мороз лучше подождать, порядок на мойке самообслуживания, сушка замков и уплотнителей и частые ошибки владельцев. уход"><img src="../img/stati/foto/moyka-bampera-shchetka.webp" alt="" width="640" height="360" loading="lazy"><span class="card-b"><span class="eyebrow">Уход · инструкция</span><span class="card-t">Как мыть машину зимой и не испортить лак</span><span class="card-d">Как мыть машину зимой: как часто, в какой мороз лучше подождать, порядок на мойке самообслуживания, сушка замков и уплотнителей и частые ошибки владельцев.</span><span class="card-m">1 декабря 2026 · 6 мин</span></span></a><a class="card" href="keramika-na-mashinu-stoit-li.html" data-rub="Полировка и керамика" data-s="керамическое покрытие автомобиля: стоит ли делать и сколько оно держится что даёт керамика на кузов, сколько она держится, чем отличается от воска и плёнки и сколько стоит в казани. полировка и керамика"><img src="../img/stati/foto/moyka-bampera-shchetka.webp" alt="" width="640" height="360" loading="lazy"><span class="card-b"><span class="eyebrow">Полировка и керамика</span><span class="card-t">Керамическое покрытие автомобиля: стоит ли делать и сколько оно держится</span><span class="card-d">Что даёт керамика на кузов, сколько она держится, чем отличается от воска и плёнки и сколько стоит в Казани.</span><span class="card-m">19 октября 2026 · 2 мин</span></span></a><a class="card" href="kak-nanosit-antidozhd.html" data-rub="Уход" data-s="как наносить антидождь на стекло: пошагово и без разводов как наносить антидождь на стекло автомобиля: подготовка, нанесение и располировка по шагам, частые ошибки, почему остаются разводы и сколько держится слой. уход"><img src="../img/stati/foto/tonirovka-protirka-stekla.webp" alt="" width="640" height="360" loading="lazy"><span class="card-b"><span class="eyebrow">Уход · инструкция</span><span class="card-t">Как наносить антидождь на стекло: пошагово и без разводов</span><span class="card-d">Как наносить антидождь на стекло автомобиля: подготовка, нанесение и располировка по шагам, частые ошибки, почему остаются разводы и сколько держится слой.</span><span class="card-m">30 ноября 2026 · 7 мин</span></span></a></div></section></div>
+<div class="m-bar"><a class="btn btn-y" href="../#book" data-goal="blog_book_mobile">Записаться</a><a class="btn btn-ghost" href="tel:+79668020010">Позвонить</a></div>
+</main>
+<footer><div class="wrap"><div class="line"><img src="../logo.webp" alt="" width="520" height="384" loading="lazy"><span>Автостудия «Мустанг» · Казань, ул. Аделя Кутуя, 110Д, корп. 4 · ежедневно 08:30–20:30 · <a href="tel:+79668020010">+7 (966) 802-00-10</a> · <a href="tel:+79061350011">+7 (906) 135-00-11</a></span></div><p><a href="../privacy.html">Политика конфиденциальности</a> · <a href="../oferta.html">Публичная оферта и возврат</a></p><nav class="seo-links" aria-label="Услуги"><b>Услуги в Казани:</b> <a href="../uslugi/bronirovanie-avto-ppf-kazan.html">Бронирование плёнкой PPF</a> · <a href="../uslugi/okleyka-avto-plenkoy-kazan.html">Оклейка цветной плёнкой</a> · <a href="../uslugi/tonirovka-avto-kazan.html">Тонировка стёкол</a> · <a href="../uslugi/tonirovka-far-kazan.html">Тонировка фар и фонарей</a> · <a href="../uslugi/bronirovanie-lobovogo-stekla-kazan.html">Бронирование лобового стекла</a> · <a href="../uslugi/shumoizolyaciya-avto-kazan.html">Шумоизоляция</a> · <a href="../uslugi/polirovka-keramika-kazan.html">Полировка кузова и керамика</a> · <a href="../uslugi/polirovka-far-kazan.html">Полировка фар</a> · <a href="../uslugi/bi-led-linzy-kazan.html">Bi-LED линзы</a> · <a href="../uslugi/antihrom-kazan.html">Антихром</a> · <a href="../uslugi/himchistka-salona-kazan.html">Химчистка салона</a> · <a href="./">Статьи</a></nav></div></footer>
+</body></html>
