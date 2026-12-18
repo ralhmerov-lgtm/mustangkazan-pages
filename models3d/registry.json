@@ -1058,5 +1058,139 @@
       "l": "CC BY 4.0",
       "u": "https://sketchfab.com/myedsu"
     }
+  },
+  {
+    "k": "granta",
+    "car": "Lada Granta",
+    "name": "Lada Granta",
+    "paint": [
+      "^Granta_Main_Color$"
+    ],
+    "glass": [
+      "^Granta_Windows_Blue$"
+    ],
+    "front": "+z",
+    "credit": {
+      "a": "Ilya",
+      "l": "CC BY 4.0",
+      "u": "https://sketchfab.com/3d-models/922d4ffb8a4647728830be45d846cca5"
+    },
+    "tire": [
+      "^Granta_Tire$"
+    ],
+    "rim": [
+      "^Granta_Disk$"
+    ]
+  },
+  {
+    "k": "priora",
+    "car": "Lada Priora",
+    "name": "Lada Priora",
+    "paint": [
+      "^priora_skin$"
+    ],
+    "glass": [
+      "^vehicle_vehglass"
+    ],
+    "front": "+z",
+    "credit": {
+      "a": "blender aboba",
+      "l": "CC BY 4.0",
+      "u": "https://sketchfab.com/3d-models/d22f6ca36b8c4286b8b2ed5143faa983"
+    },
+    "tire": [
+      "^priora_wheel5$"
+    ],
+    "rim": [
+      "^priora_wheel2$"
+    ]
+  },
+  {
+    "k": "vaz2107",
+    "car": "Lada 2107",
+    "name": "Lada 2107",
+    "paint": [
+      "^Body$",
+      "^Body2$"
+    ],
+    "glass": [
+      "^Glass$"
+    ],
+    "front": "+x",
+    "credit": {
+      "a": "Aslan",
+      "l": "CC BY 4.0",
+      "u": "https://sketchfab.com/3d-models/55bd23c141284e758e4eacc01df14037"
+    },
+    "tire": [
+      "^KAMA_"
+    ],
+    "rim": [
+      "^Disc$"
+    ]
+  },
+  {
+    "k": "legacy05",
+    "car": "Subaru Legacy (2005)",
+    "name": "Subaru Legacy (2005)",
+    "paint": [
+      "^Hood1Mtl$",
+      "^Chasis1Mtl$"
+    ],
+    "glass": [
+      "^Glass1Mtl$"
+    ],
+    "front": "-x",
+    "credit": {
+      "a": "DisneyCars",
+      "l": "CC BY 4.0",
+      "u": "https://sketchfab.com/3d-models/9667a67a339c4664bcc899a30bc19fb9"
+    },
+    "rim": [
+      "^RlWheel1Mtl$"
+    ]
+  },
+  {
+    "k": "passatb8",
+    "car": "Volkswagen Passat B8",
+    "name": "Volkswagen Passat B8",
+    "paint": [
+      "^primary$"
+    ],
+    "glass": [
+      "^glass$"
+    ],
+    "front": "+z",
+    "credit": {
+      "a": "シRuletăシ",
+      "l": "CC BY 4.0",
+      "u": "https://sketchfab.com/3d-models/98c3a29331834026838439c38e5a97e4"
+    },
+    "rim": [
+      "^rims$"
+    ]
+  },
+  {
+    "k": "patriot",
+    "car": "УАЗ Patriot",
+    "name": "УАЗ Patriot",
+    "paint": [
+      "^base$"
+    ],
+    "glass": [
+      "^steklo$"
+    ],
+    "front": "-z",
+    "credit": {
+      "a": "tiunov.se",
+      "l": "CC BY 4.0",
+      "u": "https://sketchfab.com/3d-models/35ba1f77bf7748b4ad2aa89f5dd75e9f"
+    },
+    "tire": [
+      "^shina$"
+    ],
+    "rim": [
+      "^diski$"
+    ]
   }
 ]
