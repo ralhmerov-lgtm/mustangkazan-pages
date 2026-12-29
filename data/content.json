@@ -43,7 +43,12 @@
     "ozon": "1 000 ₽",
     "ppf_salon_el": "от 3 000 ₽",
     "ppf_salon_full": "от 10 000 ₽",
-    "presale": "от 15 000 ₽"
+    "presale": "от 15 000 ₽",
+    "alarm_fob": "от 29 000 ₽",
+    "alarm_gsm": "от 31 000 ₽",
+    "alarm_remove": "от 3 000 ₽",
+    "autostart_fob": "от 29 000 ₽",
+    "autostart_gsm": "от 31 000 ₽"
   },
   "promos": [
     {
