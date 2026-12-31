@@ -186,7 +186,7 @@ function plateTexture(){
 let REG=null;
 async function registry(){ if(!REG) REG=await (await fetch('models3d/registry.json?v=b73fabad')).json(); return REG; }
 // Версия 3D-файлов: сборка (build_dist.py) подставляет сюда хеш моделей — после обновления телефоны сразу берут новые, а не старые из кэша.
-const MV='c4951e6a';
+const MV='3a76bf52';
 const BYTES={};   // скачанные модели — второй раз не качаем
 function glbBytes(k){
   return BYTES[k]||(BYTES[k]=(async()=>{
@@ -422,7 +422,7 @@ async function furnishBay(scene){
 
 // Новогодний наряд для Мустанга: гирлянды, повторяющие форму кузова, подарочный бант на крыше и мягкий снег.
 // Появляется синхронно с волной преображения (U.uWipe) от носа к корме.
-function buildNewYearOutfit(car,size,paint,U,scene){
+function buildNewYearOutfit(car,size,paint,U,scene,renderer){
   car.updateMatrixWorld(true);
   const meshes=[];
   car.traverse(o=>{ if(o.isMesh&&o.visible&&(Array.isArray(o.material)?o.material.includes(paint):o.material===paint)) meshes.push(o); });
@@ -486,33 +486,34 @@ function buildNewYearOutfit(car,size,paint,U,scene){
   // Провод гирлянды: склеиваем все трубки в один draw call, проявляем синхронно с U.uWipe
   const tubes=[], bulbs=[];
   const palette=[new THREE.Color('#FFE26A'),new THREE.Color('#FF2838'),new THREE.Color('#1EE870'),new THREE.Color('#38BFFF'),new THREE.Color('#FFF5D6')];
-  const stepBulb=small?.21:.155;
+  const stepBulb=small?.145:.155, wireR=small?.011:.007;
   segs.forEach((seg,si)=>{
     const curve=new THREE.CatmullRomCurve3(seg.map(s=>s.p));
     const len=curve.getLength(); if(len<.12) return;
-    const g=new THREE.TubeGeometry(curve,Math.max(8,Math.round(len*14)),.0065,5,false);
+    const g=new THREE.TubeGeometry(curve,Math.max(8,Math.round(len*14)),wireR,5,false);
     g.deleteAttribute('uv'); tubes.push(g);
     const n=Math.max(2,Math.floor(len/stepBulb));
     for(let i=0;i<=n;i++){
       const u=i/n, p=curve.getPoint(u);
       const k=Math.min(seg.length-1,Math.round(u*(seg.length-1)));
-      const pos=p.clone().addScaledVector(seg[k].n,.009);
+      const pos=p.clone().addScaledVector(seg[k].n,small?.014:.009);
       bulbs.push({pos,t:(halfL-pos.z)/LEN,col:palette[(bulbs.length+si)%palette.length],ph:bulbs.length*2.39996});
     }
   });
   if(tubes.length){
     const wireGeo=mergeGeometries(tubes,false);
-    const wireMat=new THREE.MeshStandardMaterial({color:0x0f3b1e,roughness:.6,metalness:.1});
+    const wireMat=new THREE.MeshStandardMaterial({color:0x144d26,roughness:.55,metalness:.1});
     wireMat.onBeforeCompile=sh=>{
       Object.assign(sh.uniforms,{uWipe:U.uWipe,uLen:U.uLen});
-      sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vNyT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvNyT=(uLen*.5-position.z)/uLen;');
+      sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uLen; varying float vNyT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvNyT=(uLen*.5-position.z)/uLen;');
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vNyT; uniform float uWipe;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vNyT>uWipe) discard;');
     };
     group.add(new THREE.Mesh(wireGeo,wireMat));
   }
+  const uPR={value:renderer?renderer.getPixelRatio():1};
   // Светящиеся лампочки (InstancedMesh) + мягкие ореолы свечения (Points ShaderMaterial)
   const N=bulbs.length;
-  const bulbMesh=N?new THREE.InstancedMesh(new THREE.SphereGeometry(.015,7,6),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),N):null;
+  const bulbMesh=N?new THREE.InstancedMesh(new THREE.SphereGeometry(small?.026:.017,7,6),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),N):null;
   const m4=new THREE.Matrix4(), qId=new THREE.Quaternion(), sVec=new THREE.Vector3(), bCol=new THREE.Color();
   const hPos=new Float32Array(N*3), hCol=new Float32Array(N*3), hT=new Float32Array(N), hPh=new Float32Array(N);
   for(let i=0;i<N;i++){
@@ -530,34 +531,34 @@ function buildNewYearOutfit(car,size,paint,U,scene){
     hg.setAttribute('aT',new THREE.BufferAttribute(hT,1));
     hg.setAttribute('aPh',new THREE.BufferAttribute(hPh,1));
     const hm=new THREE.ShaderMaterial({
-      uniforms:{uWipe:U.uWipe,uTime:U.uTime,uScale:{value:small?26:36}},
-      vertexShader:`attribute vec3 aCol; attribute float aT,aPh; uniform float uWipe,uTime,uScale; varying vec3 vCol; varying float vA;
+      uniforms:{uWipe:U.uWipe,uTime:U.uTime,uScale:{value:small?36:30},uPR},
+      vertexShader:`attribute vec3 aCol; attribute float aT,aPh; uniform float uWipe,uTime,uScale,uPR; varying vec3 vCol; varying float vA;
         void main(){
           float rev=smoothstep(uWipe+.008,uWipe-.035,aT);
           float flash=exp(-pow((uWipe-aT)/.045,2.))*step(-.02,uWipe);
-          float tw=.74+.26*sin(uTime*3.6+aPh);
+          float tw=.76+.24*sin(uTime*3.6+aPh);
           vCol=mix(aCol,vec3(1.,.96,.85),flash*.55);
-          vA=rev*(.85*tw+flash*.7);
+          vA=rev*(.92*tw+flash*.7);
           vec4 mv=modelViewMatrix*vec4(position,1.);
           gl_Position=projectionMatrix*mv;
-          gl_PointSize=uScale*(1.+.7*flash)*tw*rev*(6.2/max(1.,-mv.z));
+          gl_PointSize=min(128.,uScale*uPR*(1.+.7*flash)*tw*rev*(6.2/max(1.,-mv.z)));
         }`,
       fragmentShader:`varying vec3 vCol; varying float vA;
         void main(){
           if(vA<.01) discard;
           float d=length(gl_PointCoord-.5)*2.;
           if(d>1.) discard;
-          float g=exp(-d*d*5.2);
-          float core=exp(-d*d*18.);
-          vec3 col=mix(vCol,vec3(1.),core*.65);
-          gl_FragColor=vec4(col*1.35,g*vA);
+          float g=exp(-d*d*3.8);
+          float core=exp(-d*d*15.);
+          vec3 col=mix(vCol,vec3(1.),core*.7);
+          gl_FragColor=vec4(col*1.45,g*vA);
         }`,
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false
     });
     const halos=new THREE.Points(hg,hm); halos.frustumCulled=false; group.add(halos);
   }
   // Подарочный новогодний бант на крыше Мустанга
-  const bow=new THREE.Group();
+  const bow=new THREE.Group(), bowBase=small?1.24:1.05;
   const roofHit=cast(new THREE.Vector3(0,H+1.5,-.16),dirDown,.008,.5);
   const bowPos=roofHit?roofHit.p:new THREE.Vector3(0,H+.01,-.16);
   const bowT=(halfL-bowPos.z)/LEN;
@@ -586,9 +587,9 @@ function buildNewYearOutfit(car,size,paint,U,scene){
   });
   bow.position.copy(bowPos); bow.scale.setScalar(0); group.add(bow);
   // Тёплый праздничный свет над кузовом
-  const glowLight=new THREE.PointLight(0xffd27a,0,7.5,1.5); glowLight.position.set(0,H+.45,.15); group.add(glowLight);
+  const glowLight=new THREE.PointLight(0xffd27a,0,8.5,1.4); glowLight.position.set(0,H+.45,.15); group.add(glowLight);
   // Лёгкий падающий снег в боксе (слой 1 — камера видит, в зеркальном полу не дублируется)
-  const snCount=small?85:170, snPos=new Float32Array(snCount*3), snSeed=new Float32Array(snCount*3);
+  const snCount=small?130:170, snPos=new Float32Array(snCount*3), snSeed=new Float32Array(snCount*3);
   for(let i=0;i<snCount;i++){
     snPos[i*3]=(Math.random()-.5)*8.4; snPos[i*3+1]=Math.random()*4.5+.15; snPos[i*3+2]=(Math.random()-.5)*8.8;
     snSeed[i*3]=.35+Math.random()*.45; snSeed[i*3+1]=Math.random()*Math.PI*2; snSeed[i*3+2]=.7+Math.random()*.9;
@@ -596,8 +597,8 @@ function buildNewYearOutfit(car,size,paint,U,scene){
   const snGeo=new THREE.BufferGeometry(); snGeo.setAttribute('position',new THREE.BufferAttribute(snPos,3)); snGeo.setAttribute('aSeed',new THREE.BufferAttribute(snSeed,3));
   const snAlpha={value:0};
   const snMat=new THREE.ShaderMaterial({
-    uniforms:{uTime:U.uTime,uAlpha:snAlpha,uSize:{value:small?14:18}},
-    vertexShader:`attribute vec3 aSeed; uniform float uTime,uSize; varying float vF;
+    uniforms:{uTime:U.uTime,uAlpha:snAlpha,uSize:{value:small?15:14},uPR},
+    vertexShader:`attribute vec3 aSeed; uniform float uTime,uSize,uPR; varying float vF;
       void main(){
         vec3 p=position;
         p.y=mod(p.y-uTime*aSeed.x,4.5)+.15;
@@ -606,12 +607,12 @@ function buildNewYearOutfit(car,size,paint,U,scene){
         vF=smoothstep(.15,.6,p.y)*smoothstep(4.65,3.9,p.y);
         vec4 mv=modelViewMatrix*vec4(p,1.);
         gl_Position=projectionMatrix*mv;
-        gl_PointSize=uSize*aSeed.z*(6.5/max(1.5,-mv.z));
+        gl_PointSize=min(64.,uSize*uPR*aSeed.z*(6.5/max(1.5,-mv.z)));
       }`,
     fragmentShader:`uniform float uAlpha; varying float vF;
       void main(){
         float d=length(gl_PointCoord-.5)*2.; if(d>1.) discard;
-        float a=exp(-d*d*4.5)*vF*uAlpha;
+        float a=exp(-d*d*4.2)*vF*uAlpha;
         if(a<.01) discard;
         gl_FragColor=vec4(.94,.97,1.,a);
       }`,
@@ -619,14 +620,15 @@ function buildNewYearOutfit(car,size,paint,U,scene){
   });
   const snow=new THREE.Points(snGeo,snMat); snow.layers.set(1); snow.frustumCulled=false; scene.add(snow);
   const update=(dt,wipe)=>{
+    if(renderer) uPR.value=renderer.getPixelRatio();
     const tNow=U.uTime.value;
     const prog=Math.max(0,Math.min(1,(wipe+.02)/1.02));
-    glowLight.intensity=prog*(2.2+.18*Math.sin(tNow*3.1));
-    snAlpha.value=prog*.78;
+    glowLight.intensity=prog*((small?3.2:2.2)+.22*Math.sin(tNow*3.1));
+    snAlpha.value=prog*(small?.9:.78);
     // Бант пружинисто появляется, когда волна доходит до крыши
     const bk=Math.max(0,Math.min(1,(wipe-bowT+.02)/.14));
     const bs=bk<=0?0:bk>=1?1:1+Math.pow(2,-8*bk)*Math.sin((bk*4.5-.75)*Math.PI)*.32;
-    bow.scale.setScalar(Math.max(0,bs));
+    bow.scale.setScalar(Math.max(0,bs*bowBase));
     if(bulbMesh){
       for(let i=0;i<N;i++){
         const b=bulbs[i], d=wipe-b.t;
@@ -635,7 +637,7 @@ function buildNewYearOutfit(car,size,paint,U,scene){
           const pop=d<.07?Math.min(1.35,(d/.07)*1.35):1+Math.max(0,(.14-d)/.07)*.35;
           const tw=.86+.2*Math.sin(tNow*3.6+b.ph);
           sVec.setScalar(pop*tw);
-          bCol.copy(b.col).multiplyScalar(1.35+.45*Math.sin(tNow*3.6+b.ph));
+          bCol.copy(b.col).multiplyScalar(1.45+.45*Math.sin(tNow*3.6+b.ph));
           bulbMesh.setColorAt(i,bCol);
         }
         m4.compose(b.pos,qId,sVec); bulbMesh.setMatrixAt(i,m4);
@@ -666,7 +668,7 @@ async function initHero(){
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.6,5.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shc),transparent:true,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2; shadow.position.y=.008; scene.add(shadow);
   const camera=new THREE.PerspectiveCamera(small?40:30,1,.05,80); camera.layers.enable(1);   // слой 1 — обстановка и мастера
-  const cam=orbit(canvas,camera,{az:.95,pol:small?1.2:1.3,dist:small?8.8:10,target:new THREE.Vector3(0,small?.6:.7,0),polMin:.95,polMax:1.45,auto:true,speed:.12});
+  const cam=orbit(canvas,camera,{az:.95,pol:small?1.2:1.3,dist:small?8.2:10,target:new THREE.Vector3(0,small?.6:.7,0),polMin:.95,polMax:1.45,auto:true,speed:.12});
   // сдвиг кадра: машина крутится вокруг своего центра, но стоит в правой части экрана, не под текстом
   const resize=()=>{ const r=canvas.getBoundingClientRect(); renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height;
     if(r.width>760) camera.setViewOffset(r.width,r.height,-r.width*.22,0,r.width,r.height); else camera.clearViewOffset(); camera.updateProjectionMatrix(); };
@@ -686,7 +688,7 @@ async function initHero(){
   if(typeof WebAssembly!=='object'){ fallback('no-wasm'); return; }
   try{ const {car,size,roll}=await Promise.race([buildCar('mustang',U,paint),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout 25s')),25000))]);
     const holder=new THREE.Group(); holder.add(car); scene.add(holder);
-    ny=buildNewYearOutfit(car,size,paint,U,scene); holder.add(ny.group);
+    ny=buildNewYearOutfit(car,size,paint,U,scene,renderer); holder.add(ny.group);
     $('heroLoad').hidden=true; shown=true; carOk();
     let wipeGo=reduce;   // волна преображения ждёт, пока мастера подойдут к машине (при «уменьшении движения» — всё сразу на месте)
     bayP.then(b=>{ if(wipeGo) b?.callIn(false); });
